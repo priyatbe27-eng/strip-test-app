@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Result</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; padding: 20px; }
+        .status { font-size: 22px; font-weight: bold; margin: 15px 0; }
+        .Negative { color: green; }
+        .Positive { color: orange; }
+        .Strongly.Positive { color: red; }
+        .Invalid { color: gray; }
+        ul { padding-left: 20px; }
+    </style>
+</head>
+<body>
+    <h2>Test Result</h2>
+    <p><b>Patient:</b> {{ name }} (ID: {{ patient_id }}, Age: {{ age }})</p>
+
+    <p><b>Lines detected:</b> {{ result.lines_detected }}</p>
+    <p class="status">Status: {{ result.status }}</p>
+
+    <h3>Line Details:</h3>
+    <ul>
+        {% for line in result.lines %}
+            <li>Line {{ loop.index }} — Intensity: {{ line.intensity }}%</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

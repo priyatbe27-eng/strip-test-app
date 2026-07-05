@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Capture Strip Photo</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 20px auto; padding: 10px; text-align: center; }
+        #video-container { position: relative; display: inline-block; }
+        video { width: 100%; border-radius: 8px; }
+        #guide-box {
+            position: absolute;
+            top: 45%; left: 20%;
+            width: 60%; height: 12%;
+            border: 3px solid #00ff00;
+            box-sizing: border-box;
+            pointer-events: none;
+        }
+        button { width: 100%; padding: 12px; background: #2c7be5; color: white; border: none; border-radius: 5px; font-size: 16px; margin-top: 15px; }
+        canvas { display: none; }
+    </style>
+</head>
+<body>
+    <h2>Align Strip & Capture</h2>
+    <p>Patient: {{ name }} (ID: {{ patient_id }})</p>
+    <p>Align the strip's result window inside the green box</p>
+
+    <div id="video-container">
+        <video id="video" autoplay playsinline></video>
+        <div id="guide-box"></div>
+    </div>
+
+    <button id="capture-btn">Capture Photo</button>
+    <canvas id="canvas"></canvas>
+
+    <form id="upload-form" method="POST" action="/analyze" enctype="multipart/form-data" style="display:none;">
+        <input type="hidden" name="patient_id" value="{{ patient_id }}">
+        <input type="hidden" name="name" value="{{ name }}">
+        <input type="hidden" name="age" value="{{ age }}">
+        <input type="file" id="file-input" name="strip_image">
+    </form>
+
+    <script>
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const captureBtn = document.getElementById('capture-btn');
+
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } })
+            .then(stream => { video.srcObject = stream; })
+            .catch(err => { alert("Camera access denied or unavailable: " + err); });
+
+        captureBtn.addEventListener('click', () => {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+
+            canvas.toBlob(blob => {
+                const dataTransfer = new DataTransfer();
+                const file = new File([blob], "capture.jpg", { type: "image/jpeg" });
+                dataTransfer.items.add(file);
+                document.getElementById('file-input').files = dataTransfer.files;
+                document.getElementById('upload-form').submit();
+            }, 'image/jpeg');
+        });
+    </script>
+</body>
+</html>

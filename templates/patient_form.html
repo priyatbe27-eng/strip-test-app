@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>New Test - Patient Details</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; padding: 20px; }
+        input { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #2c7be5; color: white; border: none; border-radius: 5px; font-size: 16px; }
+        label { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Enter Patient Details</h2>
+    <form method="POST" action="/new-test">
+        <label>Patient ID</label>
+        <input type="text" name="patient_id" required>
+
+        <label>Name</label>
+        <input type="text" name="name" required>
+
+        <label>Age</label>
+        <input type="number" name="age" required>
+
+        <button type="submit">Next: Capture Strip Photo</button>
+    </form>
+</body>
+</html>
